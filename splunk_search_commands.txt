@@ -1,0 +1,5 @@
+# Commandes Splunk pour analyser les données
+source="ai_security_events"
+| stats count by prediction
+| timechart span=1h count by prediction
+| table timestamp src_ip dst_ip protocol prediction probability
